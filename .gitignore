@@ -1,0 +1,8 @@
+/.lake
+*.class
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+.DS_Store
+Thumbs.db

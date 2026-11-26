@@ -1,0 +1,19 @@
+name = "Erdos629"
+version = "0.1.0"
+keywords = ["math", "combinatorics", "lean4", "erdos"]
+defaultTargets = ["Erdos629"]
+
+[leanOptions]
+pp.unicode.fun = true # pretty-prints `fun a ↦ b`
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+weak.linter.style.header = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "Erdos629"
