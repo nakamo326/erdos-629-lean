@@ -54,14 +54,14 @@ For $`k = 4`$, this proves no blocking pair on $`c \le 10`$ colors can have $`\l
 The proof combines three completely elementary, self-contained ingredients:
 
 1. **Star-Deletion / Intersecting-Subfamily Lemma (`not_hasPropertyB_sdiff_intersecting`, `propertyBNumber_add_deg_le`)**:
-   Let $`(\mathcal{A}, \mathcal{B})`$ be a $`k`$-blocking pair and $`\mathcal{S} \subseteq \mathcal{A} \setminus \mathcal{B}`$ be any pairwise-intersecting subfamily. Then $`(\mathcal{A} \cup \mathcal{B}) \setminus \mathcal{S}`$ still fails Property B: any proper 2-coloring $`R`$ of $`(\mathcal{A} \cup \mathcal{B}) \setminus \mathcal{S}`$ avoids making any edge of $`\mathcal{B}`$ monochromatic, so blocking $`R`$ forces some $`e_1 \in \mathcal{S}`$ with $`e_1 \subseteq R`$ and blocking $`\overline{R}`$ forces some $`e_2 \in \mathcal{S}`$ disjoint from $`R`$, contradicting $`\neg\operatorname{Disjoint}(e_1, e_2)`$. Taking $`\mathcal{S}`$ to be the star of any color $`x`$ in $`\mathcal{A} \setminus \mathcal{B}`$ gives:
+   Let $`(\mathcal{A}, \mathcal{B})`$ be a $`k`$-blocking pair and $`\mathcal{S} \subseteq \mathcal{A} \setminus \mathcal{B}`$ be any pairwise-intersecting subfamily. Then $`(\mathcal{A} \cup \mathcal{B}) \setminus \mathcal{S}`$ still fails Property B: any proper 2-coloring $`R`$ of $`(\mathcal{A} \cup \mathcal{B}) \setminus \mathcal{S}`$ avoids making any edge of $`\mathcal{B}`$ monochromatic, so blocking $`R`$ forces some $`e_1 \in \mathcal{S}`$ with $`e_1 \subseteq R`$ and blocking $`\overline{R}`$ forces some $`e_2 \in \mathcal{S}`$ disjoint from $`R`$, contradicting $`\neg\mathrm{Disjoint}(e_1, e_2)`$. Taking $`\mathcal{S}`$ to be the star of any color $`x`$ in $`\mathcal{A} \setminus \mathcal{B}`$ gives:
 
    $$
    m(k) + \deg_{\mathcal{A}}(x) \le \lvert \mathcal{A} \rvert + \lvert \mathcal{B} \rvert, \qquad m(k) + \deg_{\mathcal{B}}(x) \le \lvert \mathcal{A} \rvert + \lvert \mathcal{B} \rvert.
    $$
 
 2. **Hall's Marriage Theorem 2-Matching Extraction (`exists_submatching_two`)**:
-   If $`D \ge 1`$ and every edge of a family $`\mathcal{F}`$ has size $`\ge 2D`$ while every color has degree $`\le D`$ in $`\mathcal{F}`$, then double-counting incidences on $`\mathcal{F} \times \operatorname{Fin} 2`$ verifies Hall's condition directly. Applying Mathlib4's finite Hall's Marriage Theorem (`Finset.all_card_le_biUnion_card_iff_existsInjective'`) extracts a pairwise-disjoint family $`\mathcal{F}'`$ of $`2`$-element subsets with every $`e \in \mathcal{F}`$ containing some $`e' \in \mathcal{F}'`$.
+   If $`D \ge 1`$ and every edge of a family $`\mathcal{F}`$ has size $`\ge 2D`$ while every color has degree $`\le D`$ in $`\mathcal{F}`$, then double-counting incidences on $`\mathcal{F} \times \mathrm{Fin} 2`$ verifies Hall's condition directly. Applying Mathlib4's finite Hall's Marriage Theorem (`Finset.all_card_le_biUnion_card_iff_existsInjective'`) extracts a pairwise-disjoint family $`\mathcal{F}'`$ of $`2`$-element subsets with every $`e \in \mathcal{F}`$ containing some $`e' \in \mathcal{F}'`$.
 
 3. **Property B of Two Matchings (`hasPropertyB_union_of_two_matchings`)**:
    If $`\lvert \mathcal{A} \rvert + \lvert \mathcal{B} \rvert \le m(k) + \lfloor k / 2 \rfloor`$, Step 1 forces $`\Delta(\mathcal{A}), \Delta(\mathcal{B}) \le D = \lfloor k / 2 \rfloor`$ (with $`2D \le k`$), so Step 2 extracts two 2-uniform matchings $`\mathcal{A}', \mathcal{B}'`$. Using the two matching involutions $`\sigma_{\mathcal{A}'}, \sigma_{\mathcal{B}'}`$ and the dihedral identity $`(\sigma_{\mathcal{B}'} \circ \sigma_{\mathcal{A}'})^m(\sigma_{\mathcal{A}'}((\sigma_{\mathcal{B}'} \circ \sigma_{\mathcal{A}'})^m(x))) = \sigma_{\mathcal{A}'}(x)`$, strong induction shows $`\mathcal{A}' \cup \mathcal{B}'`$ — and hence $`\mathcal{A} \cup \mathcal{B}`$ — has Property B, contradicting that $`(\mathcal{A}, \mathcal{B})`$ blocks all 2-colorings. $`\square`$
@@ -74,8 +74,8 @@ All identifiers below live in namespace `Erdos629` and are checked by `#verify_p
 
 | Category | Lean Identifier | Statement / Role |
 | :--- | :--- | :--- |
-| **Bridge Theorems** | `not_isKChoosable_completeBipartite_iff` | $`\neg\operatorname{IsKChoosable}(K_{a,b}, k) \iff \exists \mathcal{A}, \mathcal{B},\ \lvert \mathcal{A} \rvert \le a \wedge \lvert \mathcal{B} \rvert \le b \wedge \operatorname{BlocksTwoColoring}(k, \mathcal{A}, \mathcal{B})`$ |
-| | `existsNonChoosableBipartite_iff` | $`\operatorname{ExistsNonChoosableBipartite}(k, n) \iff \exists \mathcal{A}, \mathcal{B},\ \lvert \mathcal{A} \rvert + \lvert \mathcal{B} \rvert \le n \wedge \operatorname{BlocksTwoColoring}(k, \mathcal{A}, \mathcal{B})`$ |
+| **Bridge Theorems** | `not_isKChoosable_completeBipartite_iff` | $`\neg\mathrm{IsKChoosable}(K_{a,b}, k) \iff \exists \mathcal{A}, \mathcal{B},\ \lvert \mathcal{A} \rvert \le a \wedge \lvert \mathcal{B} \rvert \le b \wedge \mathrm{BlocksTwoColoring}(k, \mathcal{A}, \mathcal{B})`$ |
+| | `existsNonChoosableBipartite_iff` | $`\mathrm{ExistsNonChoosableBipartite}(k, n) \iff \exists \mathcal{A}, \mathcal{B},\ \lvert \mathcal{A} \rvert + \lvert \mathcal{B} \rvert \le n \wedge \mathrm{BlocksTwoColoring}(k, \mathcal{A}, \mathcal{B})`$ |
 | | `existsNonChoosableBipartite_iff_completeBipartite` | Reduction from arbitrary finite bipartite graphs on `Fin n` to $`K_{a,b}`$ |
 | | `blocksTwoColoring_of_fin` | Lifts finite-universe `BlocksTwoColoringFin k c A B` to `BlocksTwoColoring k` |
 | **Property B & ERT (1980)** | `hasPropertyB_iff_coloring` | `HasPropertyB H` $`\iff`$ existence of a Boolean 2-coloring of $`\mathbb{N}`$ |
@@ -101,7 +101,7 @@ All identifiers below live in namespace `Erdos629` and are checked by `#verify_p
 | | `hasPropertyB_union_of_maxDeg_le_half` | Union of two families with edge size $`\ge k`$ and max degree $`\le D`$ ($`2D \le k`$) has Property B |
 | | `propertyBNumber_add_half_add_one_le_erdos629Number` | **Main theorem**: $`\forall k \ge 2,\ m(k) + k / 2 + 1 \le n(k)`$ |
 | | `propertyBNumber_four_add_three_le` | **Corollary (k = 4)**: $`m(4) + 3 \le n(4)`$ |
-| **Color-Universe Bounds** | `not_blocksTwoColoringFin_of_two_mul_gt` | $`c + 2 \le 2k \implies \neg\operatorname{BlocksTwoColoringFin}(k, c, \mathcal{A}, \mathcal{B})`$ |
+| **Color-Universe Bounds** | `not_blocksTwoColoringFin_of_two_mul_gt` | $`c + 2 \le 2k \implies \neg\mathrm{BlocksTwoColoringFin}(k, c, \mathcal{A}, \mathcal{B})`$ |
 | | `double_counting_fin` | $`\forall r \ge k,\ \binom{c}{r} \le \lvert \mathcal{A} \rvert \binom{c-k}{r-k} + \lvert \mathcal{B} \rvert \binom{c-k}{r}`$ |
 | | `card_add_card_ge_42_of_k4_le_ten` | $`c \le 10 \implies \lvert \mathcal{A} \rvert + \lvert \mathcal{B} \rvert \ge 42`$ for $`k = 4`$ |
 | **Biased-Coin & Step-1** | `biased_coin_bound` | $`\forall k \ge 2,\ p > 0,\ (p + q)^k < \lvert \mathcal{A} \rvert p^k + \lvert \mathcal{B} \rvert q^k`$ (pure $`\mathbb{N}`$) |
